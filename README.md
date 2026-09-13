@@ -1,140 +1,235 @@
+Ahh got you bro 😭 — you mean the **README for the actual Transaction Management System project**, not the main FinTech repo.
 
+I'd make this one attractive but still technical:
 
 ````markdown
-# 💸 FinTech Projects
+# 🏦 Transaction Management System
 
-### Building financial systems. Learning the logic behind them. One project at a time.
+> A Java-based FinTech project built from scratch using Data Structures & Algorithms.
 
-Welcome to my **FinTech Projects** repository — a collection of projects built while exploring the intersection of **Finance, Software Engineering, and Data Structures & Algorithms**.
-
-This repository is a hands-on journey where I don't just build applications — I try to understand **why the underlying logic and data structures work the way they do.**
+[![Java](https://img.shields.io/badge/Java-17+-orange?logo=openjdk)](https://www.oracle.com/java/)
+[![DSA](https://img.shields.io/badge/DSA-Implementation-blue)]()
+[![Status](https://img.shields.io/badge/Status-In%20Development-yellow)]()
 
 ---
 
-## 🚀 What You'll Find Here
+## 💡 What is this?
+
+The **Transaction Management System** is a small FinTech application that simulates
+the processing and management of financial transactions.
+
+But this isn't just a banking menu.
+
+The main goal of this project is to understand how **Data Structures and Algorithms**
+can be applied to problems that appear in financial systems.
+
+Instead of relying completely on Java's built-in data structures, the core structures
+are implemented manually to understand how they work internally.
+
+---
+
+## ⚡ How the System Works
 
 ```text
-                    💸 FINTECH
-                        │
-          ┌─────────────┼─────────────┐
-          │             │             │
-        🏦 Banking    💳 Payments   📊 Finance
-          │             │             │
-          └─────────────┼─────────────┘
-                        │
-                   💻 SOFTWARE
-                        │
-             ┌──────────┴──────────┐
-             │                     │
-            DSA                   OOP
-             │                     │
-       ┌─────┼─────┐          Java • Python
-       │     │     │
-     List  Queue  Stack
-       │
-   Searching
-       │
-    Sorting
+                    👤 CUSTOMER
+                         │
+                  Deposit / Withdraw
+                         │
+                         ▼
+                   🧾 TRANSACTION
+                         │
+                      PENDING
+                         │
+                         ▼
+                  🚶 QUEUE (FIFO)
+                         │
+                  Process Transaction
+                         │
+                         ▼
+                     COMPLETED
+                         │
+                         ▼
+                🔗 LINKED LIST
+                Transaction History
+                         │
+                         ▼
+                  📚 STACK (LIFO)
+                   Recent Transactions
 ````
 
-The projects in this repository focus on:
-
-* 🏦 Banking & transaction systems
-* 💳 Payment-related systems
-* 📊 Financial data processing
-* 🧠 Data Structures & Algorithms
-* ☕ Java development
-* 🐍 Python development
-* 🧩 Object-Oriented Programming
-* 🏗️ Problem solving & system design
-
 ---
 
-## 📂 Projects
+## 🧠 DSA Behind the Project
 
-| Project                              | Description                                       | Technology |     Status     |
-| :----------------------------------- | :------------------------------------------------ | :--------: | :------------: |
-| 🏦 **Transaction Management System** | DSA-based financial transaction processing system |   ☕ Java   | 🚧 In Progress |
-| 💳 **Coming Soon**                   | Payment-focused project                           |     TBD    |       🔜       |
-| 📊 **Coming Soon**                   | Financial data project                            |     TBD    |       🔜       |
+Each data structure has a specific responsibility.
 
-> More projects will be added as the journey continues.
+### 🔗 Linked List — Transaction History
 
----
-
-## 🧠 DSA × FinTech
-
-One of the main goals of this repository is to understand **where Data Structures actually make sense in financial systems.**
-
-For example:
+Stores completed transactions in order.
 
 ```text
-🔗 Linked List
-       ↓
-Transaction History
-
-🚶 Queue
-       ↓
-Pending Transaction Processing
-       ↓
-FIFO
-
-📚 Stack
-       ↓
-Recent Transactions
-       ↓
-LIFO
-
-🔍 Searching
-       ↓
-Find Transactions
-
-⚡ Sorting
-       ↓
-Organize Financial Data
+T1001 → T1002 → T1003 → T1004
 ```
 
-Instead of implementing a data structure just for the sake of completing a syllabus, I try to give each one a **real purpose inside the project.**
+Used for:
+
+* Adding transactions
+* Displaying transaction history
+* Searching transactions
+* Deleting transactions
 
 ---
 
-## 🛠️ Tech Stack
+### 🚶 Queue — Transaction Processing
 
-### Languages
-
-`Java` `Python`
-
-### Core Concepts
-
-`Data Structures` `Algorithms` `OOP` `Problem Solving`
-
-### Tools
-
-`Git` `GitHub` `IntelliJ IDEA`
-
----
-
-## 📈 Current Journey
+Pending transactions wait in a Queue.
 
 ```text
-Java                 ████████░░░░░░  🟡
-DSA                  █████████░░░░░  🟡
-FinTech Projects     ████░░░░░░░░░░  🟡
-Backend Development  ██░░░░░░░░░░░░  🔵
-System Design        █░░░░░░░░░░░░  🔵
+FRONT                          REAR
+  ↓                              ↓
+T1001 → T1002 → T1003 → T1004
 ```
 
-🟢 Completed    🟡 In Progress    🔵 Coming Later
+Transactions are processed according to:
+
+**FIFO — First In, First Out**
+
+The oldest pending transaction gets processed first.
 
 ---
 
-## 🗺️ Roadmap
+### 📚 Stack — Recent Transactions
 
-### 🧠 DSA Foundation
+The Stack is used to access the most recent transactions.
+
+```text
+        TOP
+         ↓
+       T1004
+       T1003
+       T1002
+       T1001
+```
+
+**LIFO — Last In, First Out**
+
+The system will use this to display the **3–4 most recent transactions**.
+
+---
+
+## 🔄 Transaction Lifecycle
+
+```text
+       CREATE
+          │
+          ▼
+     🟡 PENDING
+          │
+          ▼
+   ┌───────────────┐
+   │     QUEUE     │
+   │    FIFO       │
+   └───────┬───────┘
+           │
+           ▼
+       PROCESS
+           │
+           ▼
+     🟢 COMPLETED
+           │
+           ▼
+   ┌───────────────┐
+   │ LINKED LIST   │
+   │    HISTORY    │
+   └───────────────┘
+```
+
+---
+
+## 🧾 Transaction Structure
+
+Each transaction contains:
+
+```text
+Transaction
+│
+├── Transaction ID
+├── Transaction Type
+├── Amount
+└── Status
+```
+
+Example:
+
+```text
+Transaction ID : 102345
+Type           : DEPOSIT
+Amount         : ₹5,000
+Status         : COMPLETED
+```
+
+---
+
+## 🏗️ Project Structure
+
+```text
+src/
+│
+├── Main.java
+│
+├── Account.java
+│
+├── Transaction.java
+│
+├── TransactionNode.java
+│
+├── TransactionLinkedList.java
+│
+├── TransactionQueue.java
+│
+└── TransactionStack.java
+```
+
+### Responsibilities
+
+| Class                   | Purpose                            |
+| ----------------------- | ---------------------------------- |
+| `Main`                  | User interaction and menu          |
+| `Account`               | Account and transaction operations |
+| `Transaction`           | Stores transaction information     |
+| `TransactionNode`       | Node used by the data structures   |
+| `TransactionLinkedList` | Completed transaction history      |
+| `TransactionQueue`      | Pending transaction processing     |
+| `TransactionStack`      | Recent transaction access          |
+
+---
+
+## ✨ Features
+
+### Account
+
+* [x] Create account
+* [x] View account details
+* [x] Track balance
+
+### Transactions
+
+* [x] Deposit
+* [x] Withdraw
+* [x] Generate transaction IDs
+* [x] Transaction status
+* [x] Pending transactions
+* [x] Completed transactions
+
+### Data Structures
 
 * [x] Linked List
 * [x] Queue
 * [ ] Stack
+
+### Algorithms
+
+* [x] Linear Search
 * [ ] Binary Search
 * [ ] Bubble Sort
 * [ ] Selection Sort
@@ -142,59 +237,143 @@ System Design        █░░░░░░░░░░░░  🔵
 * [ ] Merge Sort
 * [ ] Quick Sort
 
-### 💻 FinTech Development
-
-* [x] Transaction Management System
-* [ ] Multiple Account Support
-* [ ] Advanced Transaction Processing
-* [ ] Persistent Storage
-* [ ] Database Integration
-* [ ] API Development
-* [ ] More FinTech Projects
-
 ---
 
-## 🎯 The Goal
+## 🖥️ Example
 
-The goal isn't to build another collection of basic CRUD applications.
-
-It's to gradually move from:
+### Creating a transaction
 
 ```text
-Learn a concept
-      ↓
-Implement it
-      ↓
-Use it in a financial problem
-      ↓
-Understand its limitations
-      ↓
-Build something better
+Enter amount: 5000
+
+Deposit request added to processing queue.
+Transaction ID: 102345
 ```
 
-### From DSA → Projects → Products 🚀
+The transaction is now:
 
----
-
-## 🌱 Learning Philosophy
-
-> **Don't just learn how to use it. Understand how it works.**
-
-Every project is an opportunity to turn a concept from a textbook into something that actually behaves like a real system.
-
----
-
-## 🚧 Repository Status
-
-**Active Development**
-
-This repository will continue evolving as I learn, build, experiment, break things, fix them, and turn ideas into working FinTech systems.
-
----
-
-### 💸 Building the future, one transaction at a time.
-
+```text
+Status: PENDING
 ```
 
-This one gives your repo a **clean landing-page feel**. Then the second README inside your **Transaction Management System** can be much more technical—architecture, classes, DSA implementation, transaction lifecycle, screenshots, etc.
+---
+
+### Processing the transaction
+
+```text
+Processing next transaction...
+
+Transaction processed successfully.
+Transaction ID: 102345
+Current Balance: ₹5000.0
+```
+
+The transaction becomes:
+
+```text
+Status: COMPLETED
+```
+
+and is added to the transaction history.
+
+---
+
+## 🧪 DSA Learning Progress
+
+```text
+Linked List     ████████████████████  100%
+Queue           ████████████████████  100%
+Stack           ░░░░░░░░░░░░░░░░░░░░    0%
+Searching       █████░░░░░░░░░░░░░░░   25%
+Sorting         ░░░░░░░░░░░░░░░░░░░░    0%
+```
+
+> Progress will be updated as the project develops.
+
+---
+
+## 🛠️ Tech Stack
+
+* ☕ Java
+* 🧠 Data Structures & Algorithms
+* 🧩 Object-Oriented Programming
+* 🌱 Git & GitHub
+* 💻 IntelliJ IDEA
+
+---
+
+## 🎯 Why I Built This
+
+This project is part of my journey to learn **Java and DSA through practical
+problem solving**.
+
+I already understand several DSA concepts in Python, so this project helps me
+translate those concepts into Java while applying them to a FinTech problem.
+
+The focus is:
+
+```text
+Learn
+  ↓
+Implement
+  ↓
+Apply to FinTech
+  ↓
+Understand
+  ↓
+Improve
+```
+
+---
+
+## 🚀 Roadmap
+
+### Phase 1 — DSA Core
+
+* [x] Linked List
+* [x] Queue
+* [ ] Stack
+* [ ] Binary Search
+* [ ] Sorting Algorithms
+
+### Phase 2 — System Improvements
+
+* [ ] Multiple accounts
+* [ ] Better transaction validation
+* [ ] Transaction filtering
+* [ ] Transaction summaries
+* [ ] Improved ID generation
+
+### Phase 3 — FinTech Application
+
+* [ ] Database integration
+* [ ] Persistent transaction history
+* [ ] Authentication
+* [ ] Backend API
+* [ ] Scalable architecture
+
+---
+
+## 📌 Current Status
+
+🚧 **Under Active Development**
+
+Currently working on:
+
+> 📚 **Stack → Recent Transaction Management**
+
+---
+
+## 💭 Final Thought
+
+This project started as a simple DSA exercise.
+
+The goal is to gradually turn it into something closer to a real-world
+financial system while keeping the fundamentals visible underneath.
+
+**From DSA → FinTech → Product. 🚀**
+
+---
+
+```
 ```
