@@ -8,6 +8,12 @@ A lightweight, zero-dependency **Command-Line Personal Finance & Budget Manageme
 
 ---
 
+## 🎥 Live CLI Demo
+
+https://github.com/user-attachments/assets/923697de-378e-432f-9020-04fff101267f
+
+---
+
 ## 🔍 Step-by-Step Insights (How It Works)
 
 Below is the dynamic execution flow of the application—from historical data retrieval on startup to the real-time threshold check, O(n) id re-sequencing upon deletion, and safe file persistence.
